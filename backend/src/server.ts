@@ -12,7 +12,7 @@ import {
   ZodTypeProvider,
 } from 'fastify-type-provider-zod';
 
-import { env } from './config/env.js';
+import { env, resolveCorsOrigin } from './config/env.js';
 import {
   AppError,
   ValidationError,
@@ -42,7 +42,7 @@ export async function buildApp() {
   app.setSerializerCompiler(serializerCompiler);
 
   /* 2. Plugins de Segurança e Cross-Origin */
-  await app.register(cors, { origin: true });
+  await app.register(cors, { origin: resolveCorsOrigin(env.CORS_ALLOWED_ORIGINS) });
   await app.register(helmet, { contentSecurityPolicy: false }); /* Permite carregar o Swagger UI */
 
   /* 3. Rate Limiting Global */
@@ -56,36 +56,38 @@ export async function buildApp() {
     secret: env.JWT_SECRET,
   });
 
-  /* 5. Documentação OpenAPI 3.0 / Swagger UI (Regra 6) */
-  await app.register(swagger, {
-    openapi: {
-      info: {
-        title: 'Cofrinho API',
-        description: 'API REST do Cofrinho - Gestão Financeira Pessoal & Autenticação Segura',
-        version: '1.0.0',
-      },
-      servers: [
-        {
-          url: `http://localhost:${env.PORT}`,
-          description: 'Servidor Local de Desenvolvimento',
+  /* 5. Documentação OpenAPI 3.0 / Swagger UI (desabilitada por padrão em produção) */
+  if (env.ENABLE_SWAGGER) {
+    await app.register(swagger, {
+      openapi: {
+        info: {
+          title: 'Cofrinho API',
+          description: 'API REST do Cofrinho - Gestão Financeira Pessoal & Autenticação Segura',
+          version: '1.0.0',
         },
-      ],
-      components: {
-        securitySchemes: {
-          bearerAuth: {
-            type: 'http',
-            scheme: 'bearer',
-            bearerFormat: 'JWT',
+        servers: [
+          {
+            url: `http://localhost:${env.PORT}`,
+            description: 'Servidor Local de Desenvolvimento',
+          },
+        ],
+        components: {
+          securitySchemes: {
+            bearerAuth: {
+              type: 'http',
+              scheme: 'bearer',
+              bearerFormat: 'JWT',
+            },
           },
         },
       },
-    },
-    transform: jsonSchemaTransform,
-  });
+      transform: jsonSchemaTransform,
+    });
 
-  await app.register(swaggerUI, {
-    routePrefix: '/docs',
-  });
+    await app.register(swaggerUI, {
+      routePrefix: '/docs',
+    });
+  }
 
   /* 6. Tratamento Global de Erros (RFC 9457 Problem Details com Auditoria de Incidentes) */
   app.setErrorHandler(async (error: FastifyError | AppError | Error, request, reply) => {
@@ -202,7 +204,9 @@ async function start() {
   try {
     await app.listen({ port: env.PORT, host: env.HOST });
     console.log(`🚀 Servidor Cofrinho API rodando em http://${env.HOST}:${env.PORT}`);
-    console.log(`📚 Documentação Swagger UI disponível em http://${env.HOST}:${env.PORT}/docs`);
+    if (env.ENABLE_SWAGGER) {
+      console.log(`📚 Documentação Swagger UI disponível em http://${env.HOST}:${env.PORT}/docs`);
+    }
   } catch (err) {
     app.log.error(err);
     process.exit(1);
