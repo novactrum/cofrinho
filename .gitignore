@@ -57,6 +57,8 @@ dist/
 backend/dist/
 .env
 backend/.env
+.env.production
+backend/.env.production
 .env.local
 .env.*.local
 *.log
