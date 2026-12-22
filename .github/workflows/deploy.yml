@@ -100,7 +100,9 @@ jobs:
               IdentitiesOnly yes
               StrictHostKeyChecking yes
               UserKnownHostsFile ~/.ssh/known_hosts
-              ConnectTimeout 20
+              AddressFamily inet
+              ConnectTimeout 30
+              ConnectionAttempts 3
               ServerAliveInterval 15
               ServerAliveCountMax 3
           EOF
@@ -109,7 +111,19 @@ jobs:
       - name: Transferir Pacote para a VPS
         run: |
           echo "🚀 Enviando pacote para o host remoto..."
-          scp pigger.tar.gz vps:/tmp/
+          for attempt in 1 2 3; do
+            if scp pigger.tar.gz vps:/tmp/; then
+              echo "✅ Transferência concluída na tentativa ${attempt}."
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              delay=$((attempt * 5))
+              echo "⚠️ Falha no scp (tentativa ${attempt}/3). Aguardando ${delay}s para tentar novamente..."
+              sleep "$delay"
+            fi
+          done
+          echo "❌ Falha no scp após 3 tentativas."
+          exit 1
 
       - name: Subir Stack Pigger Isolada no Docker
         run: |
