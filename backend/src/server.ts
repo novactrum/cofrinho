@@ -17,6 +17,7 @@ import {
   AppError,
   ValidationError,
   UnauthorizedError,
+  RateLimitError,
   InternalError,
 } from './shared/errors/AppError.js';
 import { ErrorAuditor } from './shared/errors/ErrorAuditor.js';
@@ -31,7 +32,9 @@ import { checkRedisConnection, redis } from './database/redis.js';
 import { initializeDatabase } from './database/init.js';
 
 export async function buildApp() {
+  /* Fastify 5 rejeita trustProxy numérico (fail-closed + erro de TS); usa CIDRs confiáveis de proxy local/Docker */
   const app = fastify({
+    trustProxy: ['127.0.0.1', '::1', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'],
     logger: {
       level: env.NODE_ENV === 'development' ? 'info' : 'warn',
     },
@@ -130,6 +133,40 @@ export async function buildApp() {
       return reply.status(401).send(unauthError.toProblemDetails(request.url));
     }
 
+    /* Erros HTTP esperados (429 Rate Limit, 413 Payload Too Large, 415 Unsupported Media Type) */
+    if (err.statusCode === 429) {
+      const rateLimitError = new RateLimitError(
+        err.message || 'Limite de requisições excedido. Aguarde antes de tentar novamente.'
+      );
+      return reply.status(429).send(rateLimitError.toProblemDetails(request.url));
+    }
+
+    if (err.statusCode === 413) {
+      const payloadTooLarge = new AppError(
+        'Payload Muito Grande',
+        'O corpo da requisição excedeu o tamanho máximo permitido.',
+        413,
+        {
+          code: 'PAYLOAD_TOO_LARGE',
+          type: 'https://api.cofrinho.app/errors/payload-too-large',
+        }
+      );
+      return reply.status(413).send(payloadTooLarge.toProblemDetails(request.url));
+    }
+
+    if (err.statusCode === 415) {
+      const unsupportedMedia = new AppError(
+        'Tipo de Mídia Não Suportado',
+        'O Content-Type informado não é suportado por este endpoint.',
+        415,
+        {
+          code: 'UNSUPPORTED_MEDIA_TYPE',
+          type: 'https://api.cofrinho.app/errors/unsupported-media-type',
+        }
+      );
+      return reply.status(415).send(unsupportedMedia.toProblemDetails(request.url));
+    }
+
     /* Erro inesperado (500) com persistência de auditoria */
     request.log.error(error);
     const incidentId = await ErrorAuditor.log(error, {
@@ -160,20 +197,21 @@ export async function buildApp() {
   }));
 
   /* Rota de Health Check */
-  app.get('/health', async () => {
+  app.get('/health', async (_request, reply) => {
     const [dbOk, redisOk] = await Promise.all([
       checkDatabaseConnection(),
       checkRedisConnection(),
     ]);
 
-    return {
-      status: 'ok',
+    const statusCode = dbOk ? 200 : 503;
+    return reply.status(statusCode).send({
+      status: dbOk ? 'ok' : 'degraded',
       timestamp: new Date().toISOString(),
       services: {
         postgres: dbOk ? 'healthy' : 'unreachable',
         redis: redisOk ? 'healthy' : 'unreachable',
       },
-    };
+    });
   });
 
   /* 7. Registro de Rotas Versionadas (/v1 - Regra 5) */

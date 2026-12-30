@@ -23,11 +23,13 @@ export async function authenticateRequest(request: FastifyRequest): Promise<void
   }
 
   const payload = request.user as AuthenticatedUserPayload | undefined;
-  if (payload?.sessionId) {
-    const isSessionActive = await authService.validateSession(payload.sessionId);
-    if (!isSessionActive) {
-      throw new UnauthorizedError('Esta sessão foi encerrada ou expirou. Faça login novamente.');
-    }
+  if (!payload?.sessionId) {
+    throw new UnauthorizedError('Token de autenticação sem identificador de sessão.');
+  }
+
+  const isSessionActive = await authService.validateSession(payload.sessionId);
+  if (!isSessionActive) {
+    throw new UnauthorizedError('Esta sessão foi encerrada ou expirou. Faça login novamente.');
   }
 }
 

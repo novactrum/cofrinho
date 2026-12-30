@@ -2,15 +2,17 @@ import { Redis } from 'ioredis';
 import { env } from '../config/env.js';
 
 export const redis = new Redis(env.REDIS_URL, {
-  maxRetriesPerRequest: 2,
+  maxRetriesPerRequest: 1,
+  enableOfflineQueue: false,
   enableReadyCheck: true,
   lazyConnect: true,
+  connectTimeout: 2000,
   retryStrategy(times) {
-    if (times > 3) {
-      console.warn('⚠️ Redis não está acessível no momento. Operando sem cache...');
-      return null; /* Não trava o app tentando infinitamente */
+    const delay = Math.min(times * 250, 5000);
+    if (times === 1 || times % 12 === 0) {
+      console.warn(`⚠️ Redis indisponível. Nova tentativa de reconexão em ${delay}ms...`);
     }
-    return Math.min(times * 100, 1000);
+    return delay;
   },
 });
 
@@ -24,15 +26,14 @@ redis.on('error', (err) => {
 
 export async function checkRedisConnection(): Promise<boolean> {
   try {
-    /* Verifica se a instância já está pronta antes de forçar nova conexão */
     if (redis.status === 'ready') {
       return (await redis.ping()) === 'PONG';
     }
-    if (redis.status === 'connecting' || redis.status === 'connect') {
-      return true;
+    if (redis.status === 'wait') {
+      await redis.connect();
+      return (await redis.ping()) === 'PONG';
     }
-    await redis.connect();
-    return (await redis.ping()) === 'PONG';
+    return false;
   } catch {
     return false;
   }

@@ -6,12 +6,12 @@ Development includes **100% Native iOS First** (Swift & SwiftUI) targeting iOS 1
 ## Guidelines & Rules
 
 All code and design contributions must follow:
-1. [Swift Guidelines](file:///Users/lucas/Documents/Develop/cofrinho/.agents/rules/swift-guidelines.md)
-2. [iOS Cofrinho Standards](file:///Users/lucas/Documents/Develop/cofrinho/.agents/rules/ios-cofrinho-standards.md)
+1. [Swift Guidelines](file:///Users/lucas/Documents/Develop/novactrum/products/cofrinho/.agents/rules/swift-guidelines.md)
+2. [iOS Cofrinho Standards](file:///Users/lucas/Documents/Develop/novactrum/products/cofrinho/.agents/rules/ios-cofrinho-standards.md)
 3. Available Skills in `.agents/skills/`:
    - **Backend & Cloud**:
-     - `cofrinho-redis`: Namespaces (`cofrinho:*`), session cache (<1ms), numeric epoch ms timestamps, TTLs, synchronous `SCAN + PIPELINE DEL` invalidation, non-blocking circuit breaker, Docker mapping `6380:6379`.
-     - `cofrinho-postgres`: Incremental IDs (`BIGSERIAL` 1, 2, 3...), numeric timestamps (`BIGINT`), PK/FK referential integrity, connection pooling, safe transactions (`BEGIN`/`COMMIT`/`ROLLBACK`), audit trail (`created_by_user_id`, `updated_by_user_id`, `transaction_modifications`), `log_errors` auditing, Docker mapping `5433:5432`.
+     - `cofrinho-redis`: Namespaces (`cofrinho:*`), session cache (<1ms), numeric epoch ms timestamps, TTLs, synchronous `SCAN + PIPELINE DEL` invalidation, non-blocking circuit breaker, Docker mapping `6382:6379`.
+     - `cofrinho-postgres`: Incremental IDs (`BIGSERIAL` 1, 2, 3...), numeric timestamps (`BIGINT`), PK/FK referential integrity, connection pooling, safe transactions (`BEGIN`/`COMMIT`/`ROLLBACK`), audit trail (`created_by_user_id`, `updated_by_user_id`, `transaction_modifications`), `log_errors` auditing, Docker mapping `5435:5432`.
    - **iOS Native**:
      - `swift-charts`, `swiftdata`, `financekit`, `widgetkit`, `swift-formatstyle`, `swift-concurrency`, `swiftui-patterns`, `swiftui-layout-components`, `swiftui-gestures`, `swiftui-animation`, `ios-localization`, `swift-security`.
 
@@ -39,9 +39,9 @@ All code and design contributions must follow:
 - **Single-Line Comments Rule**: In Java/TypeScript, single-line comments (`//`) are strictly prohibited. Always use block comments (`/* ... */`) or Javadoc (`/** ... */`).
 
 ### 5. Docker & VPS Ports Topology
-- **API**: Host port `3333` -> Container `3000` (Default: `3000`).
-- **PostgreSQL**: Host port `5433` -> Container `5432` (Default: `5432`).
-- **Redis**: Host port `6380` -> Container `6379` (Default: `6379`).
+- **API**: Host port `3500` -> Container `3000` (Default: `3000`).
+- **PostgreSQL**: Host port `5435` -> Container `5432` (Default: `5432`).
+- **Redis**: Host port `6382` -> Container `6379` (Default: `6379`).
 
 ## Xcode MCP Integration
 The project uses Apple's official `xcrun mcpbridge`:

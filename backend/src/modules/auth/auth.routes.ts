@@ -10,8 +10,31 @@ import {
   problemDetailsSchema,
 } from './auth.schemas.js';
 import { UnauthorizedError } from '../../shared/errors/AppError.js';
+import { env } from '../../config/env.js';
 
 const authService = new AuthService();
+
+/**
+ * Converte expressões de duração JWT (ex.: "15m", "24h", "7d", "900") em segundos.
+ */
+function parseDurationToSeconds(duration: string): number {
+  const match = /^(\d+)(ms|s|m|h|d)?$/i.exec(duration.trim());
+  if (!match) {
+    return 900;
+  }
+
+  const amount = Number(match[1]);
+  const unit = (match[2] || 's').toLowerCase();
+  const multipliers: Record<string, number> = {
+    ms: 0.001,
+    s: 1,
+    m: 60,
+    h: 3600,
+    d: 86400,
+  };
+
+  return Math.max(1, Math.floor(amount * multipliers[unit]));
+}
 
 export const authRoutes: FastifyPluginAsyncZod = async (app) => {
   /* 1. POST /v1/auth/register */
@@ -69,7 +92,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
           username: result.user.username,
           sessionId: result.session.id,
         },
-        { expiresIn: '24h' }
+        { expiresIn: env.JWT_EXPIRES_IN }
       );
 
       /* Gera Refresh Token (JWT com tempo de expiração da sessão) */
@@ -87,7 +110,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
         access_token: accessToken,
         refresh_token: refreshToken,
         token_type: 'Bearer',
-        expires_in: 24 * 3600, /* 24 horas em segundos */
+        expires_in: parseDurationToSeconds(env.JWT_EXPIRES_IN),
         user: result.user,
         session: result.session,
       });
@@ -160,7 +183,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
             userId: numericUserId,
             sessionId: decoded.sessionId,
           },
-          { expiresIn: '24h' }
+          { expiresIn: env.JWT_EXPIRES_IN }
         );
 
         const newRefreshToken = app.jwt.sign(
@@ -177,7 +200,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
           access_token: newAccessToken,
           refresh_token: newRefreshToken,
           token_type: 'Bearer',
-          expires_in: 24 * 3600,
+          expires_in: parseDurationToSeconds(env.JWT_EXPIRES_IN),
         });
       } catch (err) {
         if (err instanceof UnauthorizedError) {
