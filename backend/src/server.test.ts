@@ -2,6 +2,7 @@ import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert';
 import { buildApp } from './server.js';
 import { FastifyInstance } from 'fastify';
+import { redis } from './database/redis.js';
 
 describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
   let app: FastifyInstance;
@@ -13,6 +14,7 @@ describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
 
   after(async () => {
     await app.close();
+    redis.disconnect();
   });
 
   test('GET / deve retornar 200 OK com metadados do serviço', async () => {
@@ -27,16 +29,22 @@ describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
     assert.strictEqual(body.status, 'ok');
   });
 
-  test('GET /health deve retornar 200 OK com status da aplicação', async () => {
+  test('GET /health deve retornar 200 quando Postgres está saudável ou 503 quando indisponível', async () => {
     const response = await app.inject({
       method: 'GET',
       url: '/health',
     });
 
-    assert.strictEqual(response.statusCode, 200);
     const body = JSON.parse(response.body);
-    assert.strictEqual(body.status, 'ok');
     assert.ok(body.services);
+    if (body.services.postgres === 'healthy') {
+      assert.strictEqual(response.statusCode, 200);
+      assert.strictEqual(body.status, 'ok');
+    } else {
+      assert.strictEqual(response.statusCode, 503);
+      assert.strictEqual(body.status, 'degraded');
+      assert.strictEqual(body.services.postgres, 'unreachable');
+    }
   });
 
   test('POST /v1/auth/register com dados inválidos deve retornar 400 no padrão RFC 9457', async () => {
@@ -136,6 +144,44 @@ describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
     const body = JSON.parse(response.body);
     assert.strictEqual(body.code, 'UNAUTHORIZED');
     assert.ok(body.incidentId);
+  });
+
+  test('Rota protegida com token JWT válido mas sem sessionId deve retornar 401 RFC 9457', async () => {
+    const tokenWithoutSession = app.jwt.sign({
+      sub: '1',
+      userId: 1,
+    });
+
+    const response = await app.inject({
+      method: 'GET',
+      url: '/v1/transactions',
+      headers: {
+        authorization: `Bearer ${tokenWithoutSession}`,
+      },
+    });
+
+    assert.strictEqual(response.statusCode, 401);
+    assert.strictEqual(response.headers['content-type'], 'application/problem+json; charset=utf-8');
+    const body = JSON.parse(response.body);
+    assert.strictEqual(body.code, 'UNAUTHORIZED');
+    assert.ok(body.incidentId);
+  });
+
+  test('Content-Type não suportado deve retornar 415 RFC 9457 em vez de 500', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/v1/auth/login',
+      headers: {
+        'content-type': 'application/xml',
+      },
+      payload: '<login />',
+    });
+
+    assert.strictEqual(response.statusCode, 415);
+    assert.strictEqual(response.headers['content-type'], 'application/problem+json; charset=utf-8');
+    const body = JSON.parse(response.body);
+    assert.strictEqual(body.code, 'UNSUPPORTED_MEDIA_TYPE');
+    assert.strictEqual(body.status, 415);
   });
 
   test('Rotas públicas (/v1/public/time e /v1/public/enums) devem responder 200 sem JWT', async () => {

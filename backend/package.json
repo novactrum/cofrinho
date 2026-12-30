@@ -8,6 +8,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsup src/server.ts --format esm --dts",
     "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
     "test": "tsx --test src/server.test.ts",
     "db:init": "tsx src/database/init.ts"
   },

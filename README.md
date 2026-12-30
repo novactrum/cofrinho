@@ -1,6 +1,6 @@
 # 🐷 Cofrinho - Gestão Financeira Pessoal & Economia Inteligente
 
-[![Deploy Cofrinho to VPS](https://github.com/lucascorreagoldani/cofrinho/actions/workflows/deploy.yml/badge.svg)](https://github.com/lucascorreagoldani/cofrinho/actions/workflows/deploy.yml)
+[![Deploy Cofrinho to VPS](https://github.com/novactrum/cofrinho/actions/workflows/deploy.yml/badge.svg)](https://github.com/novactrum/cofrinho/actions/workflows/deploy.yml)
 
 > O seu copiloto financeiro no iOS: controle seus gastos, estabeleça orçamentos, visualize gráficos analíticos e alcance suas metas de economia com total privacidade.
 
@@ -42,7 +42,7 @@
 
 ## 🐳 Infraestrutura Docker & VPS
 
-O projeto está configurado com stack Docker dedicada e isolada (`/opt/novectrum/cofrinho` na VPS `vps-kvm2-novectrum`), garantindo isolamento total de portas e redes em relação ao `vcguide`, `mail` e `shoppingmaps`:
+O projeto está configurado com stack Docker dedicada e isolada (`/opt/novactrum/products/cofrinho` na VPS `vps-novactrum`), garantindo isolamento total de portas e redes em relação ao `vcguide`, `mail` e `shoppingmaps`:
 
 | Serviço | Porta no Host (VPS) | Porta Interna | Motivo / Isolamento |
 | :--- | :---: | :---: | :--- |

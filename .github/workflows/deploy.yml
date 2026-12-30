@@ -35,6 +35,8 @@ jobs:
           echo "⚡ Instalando dependencias do backend..."
           cd backend
           npm ci
+          echo "🔎 Validando tipos TypeScript..."
+          npm run typecheck
           echo "🧪 Executando testes unitarios e validacoes RFC 9457..."
           npm test
           echo "🔨 Compilando aplicacao TypeScript com tsup..."
