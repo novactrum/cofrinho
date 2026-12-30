@@ -3,10 +3,10 @@ set -euo pipefail
 
 umask 077
 
-CONTAINER="${POSTGRES_CONTAINER:-cofrinho-postgres}"
-DB_USER="${POSTGRES_USER:-cofrinho}"
-DB_NAME="${POSTGRES_DB:-cofrinho_db}"
-BACKUP_DIR="${BACKUP_DIR:-/opt/novactrum/products/cofrinho/backups}"
+CONTAINER="${POSTGRES_CONTAINER:-pigger-postgres}"
+DB_USER="${POSTGRES_USER:-pigger}"
+DB_NAME="${POSTGRES_DB:-pigger_db}"
+BACKUP_DIR="${BACKUP_DIR:-/opt/novactrum/products/pigger/backups}"
 RETENTION_DAYS="${RETENTION_DAYS:-7}"
 
 mkdir -p "$BACKUP_DIR"

@@ -174,7 +174,7 @@ export class AuthService {
 
       await client.query('COMMIT');
 
-      /* 7. Armazena no Redis com namespace canônico cofrinho:session:<id> para validação instantânea (<1ms) */
+      /* 7. Armazena no Redis com namespace canônico pigger:session:<id> para validação instantânea (<1ms) */
       try {
         const sessionPayload = JSON.stringify({
           userId: numericUserId,
@@ -187,7 +187,7 @@ export class AuthService {
         });
 
         const ttlSeconds = sessionDurationHours * 3600;
-        await redis.set(`cofrinho:session:${session.id}`, sessionPayload, 'EX', ttlSeconds);
+        await redis.set(`pigger:session:${session.id}`, sessionPayload, 'EX', ttlSeconds);
       } catch (err) {
         console.warn('⚠️ Falha ao salvar sessão no Redis (seguindo apenas com PostgreSQL):', (err as Error).message);
       }
@@ -237,7 +237,7 @@ export class AuthService {
 
       /* 2. Remove da chave canônica do Redis */
       try {
-        await redis.del(`cofrinho:session:${sessionId}`);
+        await redis.del(`pigger:session:${sessionId}`);
       } catch (err) {
         console.warn('⚠️ Falha ao remover sessão no Redis:', (err as Error).message);
       }
@@ -251,14 +251,14 @@ export class AuthService {
   async validateSession(sessionId: string): Promise<boolean> {
     /* 1. Tenta validar no Redis primeiro (cache rápido < 1ms) */
     try {
-      const cached = await redis.get(`cofrinho:session:${sessionId}`);
+      const cached = await redis.get(`pigger:session:${sessionId}`);
       if (cached) {
         const payload = JSON.parse(cached);
         if (payload.expiresAt && payload.expiresAt > Date.now()) {
           return true;
         }
         /* Sessão expirada no payload */
-        await redis.del(`cofrinho:session:${sessionId}`);
+        await redis.del(`pigger:session:${sessionId}`);
         return false;
       }
     } catch {
@@ -291,7 +291,7 @@ export class AuthService {
 
     if (sessionRes.rows.length === 0) {
       try {
-        await redis.del(`cofrinho:session:${sessionId}`);
+        await redis.del(`pigger:session:${sessionId}`);
       } catch {
         /* Redis fallback */
       }
@@ -323,7 +323,7 @@ export class AuthService {
         expiresAt: newExpiresAt,
         loginTime: Number(row.login_time),
       });
-      await redis.set(`cofrinho:session:${sessionId}`, sessionPayload, 'EX', durationHours * 3600);
+      await redis.set(`pigger:session:${sessionId}`, sessionPayload, 'EX', durationHours * 3600);
     } catch {
       /* Falha no Redis não bloqueia renovação no PostgreSQL */
     }

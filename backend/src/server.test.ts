@@ -62,7 +62,7 @@ describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
     assert.strictEqual(response.headers['content-type'], 'application/problem+json; charset=utf-8');
 
     const body = JSON.parse(response.body);
-    assert.strictEqual(body.type, 'https://api.cofrinho.app/errors/validation-error');
+    assert.strictEqual(body.type, 'https://pigger-api.novactrum.com.br/errors/validation-error');
     assert.strictEqual(body.status, 400);
     assert.strictEqual(body.code, 'VALIDATION_FAILED');
     assert.ok(body.incidentId, 'Deve conter incidentId para rastreio');
@@ -98,7 +98,7 @@ describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
     assert.strictEqual(response.headers['content-type'], 'application/problem+json; charset=utf-8');
 
     const body = JSON.parse(response.body);
-    assert.strictEqual(body.type, 'https://api.cofrinho.app/errors/unauthorized');
+    assert.strictEqual(body.type, 'https://pigger-api.novactrum.com.br/errors/unauthorized');
     assert.strictEqual(body.status, 401);
     assert.strictEqual(body.code, 'UNAUTHORIZED');
     assert.ok(body.incidentId);
@@ -119,7 +119,7 @@ describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
       assert.strictEqual(response.headers['content-type'], 'application/problem+json; charset=utf-8');
 
       const body = JSON.parse(response.body);
-      assert.strictEqual(body.type, 'https://api.cofrinho.app/errors/unauthorized');
+      assert.strictEqual(body.type, 'https://pigger-api.novactrum.com.br/errors/unauthorized');
       assert.strictEqual(body.status, 401);
       assert.strictEqual(body.code, 'UNAUTHORIZED');
       assert.ok(body.incidentId && body.incidentId !== 'incident_jwt_required', 'incidentId deve ser um UUID dinâmico');

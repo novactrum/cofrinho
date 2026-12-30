@@ -12,7 +12,7 @@ import {
 
 export class AccountsService {
   private getCacheKey(userId: number): string {
-    return `cofrinho:user:${userId}:accounts`;
+    return `pigger:user:${userId}:accounts`;
   }
 
   async listAccounts(

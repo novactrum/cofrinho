@@ -72,6 +72,6 @@ yarn-error.log*
 backend/data/
 postgres_data/
 redis_data/
-!ios/CofrinhoApp/Data/
+!ios/PiggerApp/Data/
 
 

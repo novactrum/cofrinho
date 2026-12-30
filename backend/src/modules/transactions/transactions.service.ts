@@ -34,7 +34,7 @@ export class TransactionsService {
   `;
 
   private getTxCachePrefix(userId: number): string {
-    return `cofrinho:user:${userId}:tx`;
+    return `pigger:user:${userId}:tx`;
   }
 
   private getTxListCacheKey(

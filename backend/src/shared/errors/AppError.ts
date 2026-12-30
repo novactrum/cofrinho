@@ -22,7 +22,7 @@ export interface AppErrorOptions {
 }
 
 /**
- * Classe base canônica para exceções da aplicação Cofrinho.
+ * Classe base canônica para exceções da aplicação Pigger.
  * Implementa conformidade estrita com RFC 9457 (Problem Details for HTTP APIs)
  * com rastreabilidade por incidentId e timestamps numéricos (epoch ms).
  */
@@ -49,7 +49,7 @@ export class AppError extends Error {
     this.incidentId = crypto.randomUUID();
     this.timestamp = Date.now();
     this.code = options.code || 'BAD_REQUEST';
-    this.type = options.type || 'https://api.cofrinho.app/errors/bad-request';
+    this.type = options.type || 'https://pigger-api.novactrum.com.br/errors/bad-request';
     this.context = options.context;
     this.invalidParams = options.invalidParams;
 
@@ -88,7 +88,7 @@ export class ValidationError extends AppError {
   ) {
     super('Erro de Validação', detail, 400, {
       code: 'VALIDATION_FAILED',
-      type: 'https://api.cofrinho.app/errors/validation-error',
+      type: 'https://pigger-api.novactrum.com.br/errors/validation-error',
       invalidParams,
     });
   }
@@ -101,7 +101,7 @@ export class UnauthorizedError extends AppError {
   constructor(detail = 'Token de autenticação ausente, expirado ou inválido.') {
     super('Não Autorizado', detail, 401, {
       code: 'UNAUTHORIZED',
-      type: 'https://api.cofrinho.app/errors/unauthorized',
+      type: 'https://pigger-api.novactrum.com.br/errors/unauthorized',
     });
   }
 }
@@ -113,7 +113,7 @@ export class ForbiddenError extends AppError {
   constructor(detail = 'Você não possui permissão para acessar este recurso.') {
     super('Acesso Proibido', detail, 403, {
       code: 'FORBIDDEN',
-      type: 'https://api.cofrinho.app/errors/forbidden',
+      type: 'https://pigger-api.novactrum.com.br/errors/forbidden',
     });
   }
 }
@@ -125,7 +125,7 @@ export class NotFoundError extends AppError {
   constructor(detail = 'O recurso solicitado não foi encontrado.') {
     super('Não Encontrado', detail, 404, {
       code: 'NOT_FOUND',
-      type: 'https://api.cofrinho.app/errors/not-found',
+      type: 'https://pigger-api.novactrum.com.br/errors/not-found',
     });
   }
 }
@@ -137,7 +137,7 @@ export class ConflictError extends AppError {
   constructor(detail = 'Já existe um recurso com os identificadores fornecidos.') {
     super('Conflito de Recurso', detail, 409, {
       code: 'RESOURCE_CONFLICT',
-      type: 'https://api.cofrinho.app/errors/conflict',
+      type: 'https://pigger-api.novactrum.com.br/errors/conflict',
     });
   }
 }
@@ -149,7 +149,7 @@ export class RateLimitError extends AppError {
   constructor(detail = 'Limite de requisições excedido. Aguarde antes de tentar novamente.') {
     super('Muitas Requisições', detail, 429, {
       code: 'RATE_LIMIT_EXCEEDED',
-      type: 'https://api.cofrinho.app/errors/rate-limit',
+      type: 'https://pigger-api.novactrum.com.br/errors/rate-limit',
     });
   }
 }
@@ -161,7 +161,7 @@ export class DatabaseError extends AppError {
   constructor(detail = 'Falha de comunicação ou operação no banco de dados.', cause?: Error) {
     super('Erro de Banco de Dados', detail, 500, {
       code: 'DATABASE_ERROR',
-      type: 'https://api.cofrinho.app/errors/database-error',
+      type: 'https://pigger-api.novactrum.com.br/errors/database-error',
       cause,
     });
   }
@@ -174,7 +174,7 @@ export class InternalError extends AppError {
   constructor(detail = 'Ocorreu um erro interno inesperado no servidor.', cause?: Error) {
     super('Erro Interno do Servidor', detail, 500, {
       code: 'INTERNAL_ERROR',
-      type: 'https://api.cofrinho.app/errors/internal-server-error',
+      type: 'https://pigger-api.novactrum.com.br/errors/internal-server-error',
       cause,
     });
   }
@@ -187,7 +187,7 @@ export class ServiceUnavailableError extends AppError {
   constructor(detail = 'Serviço temporariamente indisponível. Tente novamente em instantes.') {
     super('Serviço Indisponível', detail, 503, {
       code: 'SERVICE_UNAVAILABLE',
-      type: 'https://api.cofrinho.app/errors/service-unavailable',
+      type: 'https://pigger-api.novactrum.com.br/errors/service-unavailable',
     });
   }
 }

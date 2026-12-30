@@ -1,5 +1,5 @@
 -- =============================================================================
--- COFRINHO DATABASE SCHEMA (PostgreSQL)
+-- PIGGER DATABASE SCHEMA (PostgreSQL)
 -- =============================================================================
 
 -- 1. Tabela USERS (ID Crescente 1, 2, 3... e Timestamps em Epoch Milissegundos)

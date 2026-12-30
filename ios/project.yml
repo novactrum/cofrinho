@@ -1,34 +1,32 @@
-name: Cofrinho
+name: Pigger
 options:
-  bundleIdPrefix: com.lucas.cofrinho
+  bundleIdPrefix: com.novactrum.pigger
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
 
 targets:
-  Cofrinho:
+  Pigger:
     type: application
     platform: iOS
     deploymentTarget: "17.0"
     sources:
-      - path: CofrinhoApp
+      - path: PiggerApp
     info:
-      path: CofrinhoApp/Info.plist
+      path: PiggerApp/Info.plist
       properties:
-        CFBundleDisplayName: "Cofrinho"
+        CFBundleDisplayName: "Pigger"
         UILaunchScreen: {}
         UIRequiresFullScreen: true
-        NSFaceIDUsageDescription: "O Cofrinho utiliza o Face ID para proteger seus dados financeiros e manter seu acesso seguro."
-        NSLocalNetworkUsageDescription: "O Cofrinho precisa de acesso à rede local para se comunicar com o servidor backend durante o desenvolvimento."
+        NSFaceIDUsageDescription: "O Pigger utiliza o Face ID para proteger seus dados financeiros e manter seu acesso seguro."
+        NSLocalNetworkUsageDescription: "O Pigger precisa de acesso à rede local para se comunicar com o servidor backend durante o desenvolvimento."
         NSBonjourServices:
           - "_http._tcp"
-        NSAppTransportSecurity:
-          NSAllowsArbitraryLoads: true
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lucas.cofrinho.CofrinhoApp
+        PRODUCT_BUNDLE_IDENTIFIER: com.novactrum.pigger.PiggerApp
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
         SUPPORTS_MACCATALYST: NO
@@ -41,3 +39,18 @@ targets:
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "Apple Development"
         DEVELOPMENT_TEAM: J747JQ5H3S
+
+  PiggerTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: PiggerTests
+    dependencies:
+      - target: Pigger
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.novactrum.pigger.PiggerTests
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete

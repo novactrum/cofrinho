@@ -111,7 +111,7 @@ export const publicRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async () => {
-      const cacheKey = 'cofrinho:public:enums';
+      const cacheKey = 'pigger:public:enums';
       try {
         const cached = await redis.get(cacheKey);
         if (cached) {

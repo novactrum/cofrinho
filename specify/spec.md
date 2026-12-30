@@ -1,6 +1,6 @@
-# Especificação do Projeto: `cofrinho`
+# Especificação do Projeto: `pigger`
 
-- **Projeto:** `products/cofrinho` (Produto B2C — Finanças Pessoais, Orçamentos e Economia Inteligente)
+- **Projeto:** `products/pigger` (Produto B2C — Finanças Pessoais, Orçamentos e Economia Inteligente)
 - **Status:** `Active`
 - **Atualizado em:** `2026-12-23`
 - **Spec Skill:** `novactrum-spec-workflow`
@@ -18,7 +18,7 @@ Pessoas físicas precisam registrar receitas, despesas, contas, orçamentos e me
 
 ## 3. Non-Goals (Fora de Escopo)
 - Versionar segredos, credenciais de banco ou chaves de VPS (repositório público!).
-- Armazenar strings ISO (`TIMESTAMPTZ`) no schema do Cofrinho (padrão próprio `BIGINT` epoch ms).
+- Armazenar strings ISO (`TIMESTAMPTZ`) no schema do Pigger (padrão próprio `BIGINT` epoch ms).
 - Compartilhar banco ou rede Docker com o core administrativo da Novactrum.
 
 ## 4. Personas & Jornadas Principais
@@ -27,7 +27,7 @@ Pessoas físicas precisam registrar receitas, despesas, contas, orçamentos e me
 
 ## 5. Requisitos Funcionais & Não-Funcionais
 - **RF-01 (CRUD Financeiro Auditável):** contas, categorias, transações, orçamentos e metas com transações seguras (`BEGIN`/`COMMIT`/`ROLLBACK`) e histórico em `transaction_modifications`.
-- **RF-02 (Autonomia por Enums):** catálogos e enums servidos por `/v1/public/enums` com cache Redis (`cofrinho:public:enums`).
+- **RF-02 (Autonomia por Enums):** catálogos e enums servidos por `/v1/public/enums` com cache Redis (`pigger:public:enums`).
 - **RF-03 (Cache & Circuit Breaker):** sessões em cache Redis (`< 1ms`) com invalidação segura (`SCAN + PIPELINE DEL`) e fallback não bloqueante.
 - **RNF-01 (Swift 6 Strict Concurrency):** app nativo livre de data races.
 

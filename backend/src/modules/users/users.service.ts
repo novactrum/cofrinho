@@ -7,7 +7,7 @@ import { updatePreferencesBodySchema } from './users.schemas.js';
 
 export class UsersService {
   private getPrefsCacheKey(userId: number): string {
-    return `cofrinho:user:${userId}:preferences`;
+    return `pigger:user:${userId}:preferences`;
   }
 
   private mapPreferencesRow(row: any) {

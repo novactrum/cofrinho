@@ -13,7 +13,7 @@ export interface AuditLogOptions {
 }
 
 /**
- * Serviço de auditoria centralizada de erros e incidentes para o Cofrinho.
+ * Serviço de auditoria centralizada de erros e incidentes para o Pigger.
  * Persiste rastreamento de falhas na tabela `log_errors` em PostgreSQL
  * com timestamps numéricos (epoch ms) e identificador de incidente (incidentId).
  */

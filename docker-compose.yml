@@ -2,7 +2,7 @@ name: pigger
 
 services:
   # ===========================================================================
-  # PIGGER (COFRINHO) API - FASTIFY 5 BACKEND (ISOLATED STACK)
+  # PIGGER API - FASTIFY 5 BACKEND (ISOLATED STACK)
   # ===========================================================================
   api:
     build:
@@ -11,7 +11,7 @@ services:
     container_name: pigger-api
     restart: unless-stopped
     ports:
-      - "${PIGGER_API_BIND:-0.0.0.0}:${PIGGER_API_PORT:-3500}:3000"
+      - "${PIGGER_API_BIND:-127.0.0.1}:${PIGGER_API_PORT:-3500}:3000"
     environment:
       NODE_ENV: production
       PORT: 3000
