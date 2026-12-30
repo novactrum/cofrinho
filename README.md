@@ -1,6 +1,6 @@
-# 🐷 Cofrinho - Gestão Financeira Pessoal & Economia Inteligente
+# 🐷 Pigger - Gestão Financeira Pessoal & Economia Inteligente
 
-[![Deploy Cofrinho to VPS](https://github.com/novactrum/cofrinho/actions/workflows/deploy.yml/badge.svg)](https://github.com/novactrum/cofrinho/actions/workflows/deploy.yml)
+[![Deploy Pigger to VPS](https://github.com/novactrum/pigger/actions/workflows/deploy.yml/badge.svg)](https://github.com/novactrum/pigger/actions/workflows/deploy.yml)
 
 > O seu copiloto financeiro no iOS: controle seus gastos, estabeleça orçamentos, visualize gráficos analíticos e alcance suas metas de economia com total privacidade.
 
@@ -14,7 +14,7 @@
   - Gráfico Donut de distribuição de despesas por categoria.
   - Gráficos de barras e área com a evolução do fluxo de caixa e histórico mês a mês.
   - Indicadores de saúde financeira e taxa de economia.
-- **Cofrinhos de Metas (Savings Goals)**: Crie cofrinhos virtuais para objetivos específicos (ex: Reserva de Emergência, Viagem de Férias, Carro Novo) e acompanhe o progresso de acumulação.
+- **Metas & Objetivos (Savings Goals)**: Crie metas virtuais para objetivos específicos (ex: Reserva de Emergência, Viagem de Férias, Carro Novo) e acompanhe o progresso de acumulação.
 - **Privacidade Absoluta & Offline-First**: Todos os seus dados ficam salvos localmente no seu dispositivo via **SwiftData**, sem necessidade de criar conta e sem envio para servidores de terceiros.
 - **Proteção Biométrica**: Bloqueio opcional com **Face ID / Touch ID** para que apenas você acerte seus dados financeiros.
 - **Backend Cloud Opcional (Fastify & Redis/Postgres)**: API RESTful moderna com autenticação JWT, invalidação de sessões em Redis (< 1ms) e histórico seguro.
@@ -42,13 +42,13 @@
 
 ## 🐳 Infraestrutura Docker & VPS
 
-O projeto está configurado com stack Docker dedicada e isolada (`/opt/novactrum/products/cofrinho` na VPS `vps-novactrum`), garantindo isolamento total de portas e redes em relação ao `vcguide`, `mail` e `shoppingmaps`:
+O projeto está configurado com stack Docker dedicada e isolada (`/opt/novactrum/products/pigger` na VPS `vps-novactrum`), garantindo isolamento total de portas e redes em relação ao `vcguide`, `mail` e `shoppingmaps`:
 
 | Serviço | Porta no Host (VPS) | Porta Interna | Motivo / Isolamento |
 | :--- | :---: | :---: | :--- |
-| **Cofrinho API** | `3500` | `3000` | HTTP IP temporário (`http://76.13.234.127:3500`); template HTTPS em `infra/nginx/api.conf.template`. |
-| **Cofrinho Postgres** | `127.0.0.1:5435` | `5432` | Banco isolado (`pigger_network`), acessível apenas via loopback local. |
-| **Cofrinho Redis** | `127.0.0.1:6382` | `6379` | Cache/sessões isolados com senha obrigatória (`pigger_network`). |
+| **Pigger API** | `127.0.0.1:3500` | `3000` | Exposta exclusivamente via Nginx + HTTPS em `https://pigger-api.novactrum.com.br` (`infra/nginx/api.conf.template`). |
+| **Pigger Postgres** | `127.0.0.1:5435` | `5432` | Banco isolado (`pigger_network`), acessível apenas via loopback local. |
+| **Pigger Redis** | `127.0.0.1:6382` | `6379` | Cache/sessões isolados com senha obrigatória (`pigger_network`). |
 
 ---
 
@@ -61,7 +61,7 @@ O projeto está configurado com stack Docker dedicada e isolada (`/opt/novactrum
    ```
 2. Navegue até a pasta `ios`:
    ```bash
-   cd cofrinho/ios
+   cd pigger/ios
    ```
 3. Gere o projeto do Xcode:
    ```bash
@@ -69,7 +69,7 @@ O projeto está configurado com stack Docker dedicada e isolada (`/opt/novactrum
    ```
 4. Abra o projeto no Xcode:
    ```bash
-   open Cofrinho.xcodeproj
+   open Pigger.xcodeproj
    ```
 5. Execute no Simulador ou no seu iPhone (`Cmd + R`).
 
@@ -84,4 +84,4 @@ O projeto está configurado com stack Docker dedicada e isolada (`/opt/novactrum
    npm install
    npm run dev
    ```
-3. Acesse a documentação Swagger em: `http://localhost:3500/docs` (ou `http://76.13.234.127:3500/docs`).
+3. Acesse a documentação Swagger em desenvolvimento local: `http://localhost:3500/docs` (em produção, `ENABLE_SWAGGER=false` por padrão; API publicada via HTTPS em `https://pigger-api.novactrum.com.br`).

@@ -64,8 +64,8 @@ export async function buildApp() {
     await app.register(swagger, {
       openapi: {
         info: {
-          title: 'Cofrinho API',
-          description: 'API REST do Cofrinho - Gestão Financeira Pessoal & Autenticação Segura',
+          title: 'Pigger API',
+          description: 'API REST do Pigger - Gestão Financeira Pessoal & Autenticação Segura',
           version: '1.0.0',
         },
         servers: [
@@ -148,7 +148,7 @@ export async function buildApp() {
         413,
         {
           code: 'PAYLOAD_TOO_LARGE',
-          type: 'https://api.cofrinho.app/errors/payload-too-large',
+          type: 'https://pigger-api.novactrum.com.br/errors/payload-too-large',
         }
       );
       return reply.status(413).send(payloadTooLarge.toProblemDetails(request.url));
@@ -161,7 +161,7 @@ export async function buildApp() {
         415,
         {
           code: 'UNSUPPORTED_MEDIA_TYPE',
-          type: 'https://api.cofrinho.app/errors/unsupported-media-type',
+          type: 'https://pigger-api.novactrum.com.br/errors/unsupported-media-type',
         }
       );
       return reply.status(415).send(unsupportedMedia.toProblemDetails(request.url));
@@ -185,7 +185,7 @@ export async function buildApp() {
   /* Rota raiz amigável */
   app.get('/', async () => ({
     service: 'pigger-api',
-    name: 'Cofrinho API',
+    name: 'Pigger API',
     status: 'ok',
     version: '1.0.0',
     endpoints: {
@@ -241,7 +241,7 @@ async function start() {
 
   try {
     await app.listen({ port: env.PORT, host: env.HOST });
-    console.log(`🚀 Servidor Cofrinho API rodando em http://${env.HOST}:${env.PORT}`);
+    console.log(`🚀 Servidor Pigger API rodando em http://${env.HOST}:${env.PORT}`);
     if (env.ENABLE_SWAGGER) {
       console.log(`📚 Documentação Swagger UI disponível em http://${env.HOST}:${env.PORT}/docs`);
     }

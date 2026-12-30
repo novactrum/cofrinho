@@ -1,5 +1,5 @@
 # =============================================================================
-# PIGGER (COFRINHO) API - MULTI-STAGE PRODUCTION BUILD (Node.js 22 Slim)
+# PIGGER API - MULTI-STAGE PRODUCTION BUILD (Node.js 22 Slim)
 # =============================================================================
 FROM node:22-slim AS deps
 WORKDIR /app

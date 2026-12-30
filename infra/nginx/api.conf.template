@@ -1,13 +1,13 @@
-# Template HTTPS Nginx vhost for Pigger (Cofrinho) when a domain is ready.
-# 1. Point DNS A record (`api.seudominio.com.br` -> `76.13.234.127`).
-# 2. Switch `PIGGER_API_BIND=127.0.0.1` in `/opt/projects/pigger/.env` and run `docker compose up -d api`.
+# Template HTTPS Nginx vhost for Pigger API (`https://pigger-api.novactrum.com.br`).
+# 1. Point DNS A record (`pigger-api.novactrum.com.br` -> `76.13.234.127`).
+# 2. Ensure `PIGGER_API_BIND=127.0.0.1` in `/opt/novactrum/products/pigger/.env` and run `docker compose up -d api`.
 # 3. Copy to `/etc/nginx/sites-available/pigger.conf`, enable symlink, reload Nginx, and run:
-#    certbot --nginx -d api.seudominio.com.br --non-interactive --agree-tos --email contato@seudominio.com.br --redirect --hsts
+#    certbot --nginx -d pigger-api.novactrum.com.br --non-interactive --agree-tos --email contato@novactrum.com.br --redirect --hsts
 
 server {
     listen 80;
     listen [::]:80;
-    server_name api.seudominio.com.br;
+    server_name pigger-api.novactrum.com.br;
 
     server_tokens off;
     client_max_body_size 10M;

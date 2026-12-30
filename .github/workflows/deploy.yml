@@ -1,4 +1,4 @@
-name: Deploy Cofrinho to VPS
+name: Deploy Pigger to VPS
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
 
       - name: Empacotar Artefatos de Produção
         run: |
-          echo "📦 Empacotando stack isolada para /opt/novactrum/products/cofrinho..."
+          echo "📦 Empacotando stack isolada para /opt/novactrum/products/pigger..."
           tar -czf pigger.tar.gz \
             backend/src/ \
             backend/package*.json \
@@ -62,7 +62,7 @@ jobs:
           retention-days: 1
 
   # =========================================================================
-  # 2. DEPLOY ISOLADO NA VPS (76.13.234.127 — /opt/novactrum/products/cofrinho)
+  # 2. DEPLOY ISOLADO NA VPS (76.13.234.127 — /opt/novactrum/products/pigger)
   # =========================================================================
   deploy-vps:
     name: Deploy na VPS (Novactrum)
@@ -131,11 +131,11 @@ jobs:
         run: |
           ssh vps << 'ENDSSH'
             set -euo pipefail
-            echo "Preparando diretorio /opt/novactrum/products/cofrinho..."
-            mkdir -p /opt/novactrum/products/cofrinho
-            tar -xzf /tmp/pigger.tar.gz -C /opt/novactrum/products/cofrinho
+            echo "Preparando diretorio /opt/novactrum/products/pigger..."
+            mkdir -p /opt/novactrum/products/pigger
+            tar -xzf /tmp/pigger.tar.gz -C /opt/novactrum/products/pigger
             rm -f /tmp/pigger.tar.gz
-            cd /opt/novactrum/products/cofrinho
+            cd /opt/novactrum/products/pigger
 
             if [ ! -f .env ]; then
               echo "Gerando .env exclusivo com credenciais fortes no primeiro deploy..."
@@ -148,7 +148,7 @@ jobs:
                 "JWT_SECRET=$(openssl rand -hex 32)" \
                 "JWT_EXPIRES_IN=15m" \
                 "REFRESH_TOKEN_EXPIRES_IN=7d" \
-                "PIGGER_API_BIND=0.0.0.0" \
+                "PIGGER_API_BIND=127.0.0.1" \
                 "PIGGER_API_PORT=3500" \
                 "PIGGER_POSTGRES_PORT=5435" \
                 "PIGGER_REDIS_PORT=6382" \

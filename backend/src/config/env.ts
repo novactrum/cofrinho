@@ -17,9 +17,9 @@ const envSchema = z.object({
   HOST: z.string().default('0.0.0.0'),
   CORS_ALLOWED_ORIGINS: z.string().default('*'),
   ENABLE_SWAGGER: booleanFlag(true),
-  DATABASE_URL: z.string().default('postgresql://cofrinho:cofrinho_secret@localhost:5432/cofrinho_db'),
+  DATABASE_URL: z.string().default('postgresql://pigger:pigger_secret@localhost:5432/pigger_db'),
   REDIS_URL: z.string().default('redis://localhost:6379'),
-  JWT_SECRET: z.string().min(32, 'JWT_SECRET deve ter no mínimo 32 caracteres').default('cofrinho_default_super_secret_jwt_at_least_32_characters_12345'),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET deve ter no mínimo 32 caracteres').default('pigger_default_super_secret_jwt_at_least_32_characters_12345'),
   JWT_EXPIRES_IN: z.string().default('15m'),
   REFRESH_TOKEN_EXPIRES_IN: z.string().default('7d'),
 });
