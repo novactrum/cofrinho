@@ -3,6 +3,7 @@ import assert from 'node:assert';
 import { buildApp } from './server.js';
 import { FastifyInstance } from 'fastify';
 import { redis } from './database/redis.js';
+import { parseEnv } from './config/env.js';
 
 describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
   let app: FastifyInstance;
@@ -201,6 +202,28 @@ describe('Testes de Contrato da API REST (RFC 9457 e Zod)', async () => {
     const enumsBody = JSON.parse(enumsRes.body);
     assert.ok(Array.isArray(enumsBody.enums.account_type));
     assert.ok(Array.isArray(enumsBody.defaults.categories));
+  });
+
+  test('parseEnv deve rejeitar credenciais default em NODE_ENV=production (G03)', () => {
+    assert.throws(() => parseEnv({ NODE_ENV: 'production' }), /Configuração de ambiente inválida/);
+    assert.throws(
+      () =>
+        parseEnv({
+          NODE_ENV: 'production',
+          DATABASE_URL: 'postgresql://pigger:strong_pass@postgres:5432/pigger_db',
+          REDIS_URL: 'redis://:strong_redis_pass@redis:6379',
+          JWT_SECRET: 'pigger_default_super_secret_jwt_at_least_32_characters_12345',
+        }),
+      /Configuração de ambiente inválida/,
+    );
+    const valid = parseEnv({
+      NODE_ENV: 'production',
+      DATABASE_URL: 'postgresql://pigger:strong_pass@postgres:5432/pigger_db',
+      REDIS_URL: 'redis://:strong_redis_pass@redis:6379',
+      JWT_SECRET: 'a_very_strong_random_jwt_secret_for_production_1234567890',
+    });
+    assert.strictEqual(valid.NODE_ENV, 'production');
+    assert.strictEqual(valid.ENABLE_SWAGGER, false);
   });
 });
 
