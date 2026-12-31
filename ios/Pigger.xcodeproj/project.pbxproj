@@ -29,6 +29,7 @@
 		661D70689DFF7545D9BD6851 /* TransactionsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48F2E658864498B69DB19C5 /* TransactionsListView.swift */; };
 		688325C7B6ECF6AB9E6B2490 /* TransactionsFilterSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1824CB902441D196DCB5212B /* TransactionsFilterSheetView.swift */; };
 		883F51E23F17579F3F3EB82E /* LogServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C4A2A82F123D61152836BB /* LogServiceProtocol.swift */; };
+		8ECE403CAB10278E53E66C8E /* PiggerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B37A8BED85071ABBDAB29F /* PiggerButton.swift */; };
 		911F836FD4A5EA58D0C48437 /* AccountsAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B49DBA20FE1FF1803B6BAD /* AccountsAPIService.swift */; };
 		9318C76AE61A42614AECFB02 /* CurrencyAndDateFormatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC751857A47FF0C33EDE5C2A /* CurrencyAndDateFormatters.swift */; };
 		95D17398E7595F2F655D16D5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 594C8F04C8A6113B4D298FEC /* Assets.xcassets */; };
@@ -49,6 +50,7 @@
 		F0420DD416F959399FC7B412 /* CreateCategorySheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F22378390269B9AB97A13424 /* CreateCategorySheetView.swift */; };
 		F501FA68D53BBED4246BC943 /* CategoriesAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F665FD8CA7D26CA29A0D4CE4 /* CategoriesAPIService.swift */; };
 		F66B7C05A7FD101596950682 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5066E5630443096D727C50 /* LoginView.swift */; };
+		FB1CBF9CA614AA2AC8F9E0BD /* PiggerHelpSpotlight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D7304C30FB5D252AC8CFC82 /* PiggerHelpSpotlight.swift */; };
 		FFFD4D98F17AE050CEAE20A1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E7C8EEF67E03A52AD24D70 /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
@@ -83,6 +85,7 @@
 		594C8F04C8A6113B4D298FEC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5C9D1556AFC80FC5C7A53CC3 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		5D107A003476B4CD77F83D1A /* CreateAccountSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAccountSheetView.swift; sourceTree = "<group>"; };
+		5D7304C30FB5D252AC8CFC82 /* PiggerHelpSpotlight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggerHelpSpotlight.swift; sourceTree = "<group>"; };
 		67D3DBA8DDC4CAA4069116B2 /* Month.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Month.swift; sourceTree = "<group>"; };
 		74C4A2A82F123D61152836BB /* LogServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogServiceProtocol.swift; sourceTree = "<group>"; };
 		7B97E3B52B2C098C7D73CD08 /* LogCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogCategory.swift; sourceTree = "<group>"; };
@@ -106,6 +109,7 @@
 		EC751857A47FF0C33EDE5C2A /* CurrencyAndDateFormatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyAndDateFormatters.swift; sourceTree = "<group>"; };
 		EE49085B62D046249F6B612F /* NewExpenseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewExpenseView.swift; sourceTree = "<group>"; };
 		F155A8EB11DDCC17193DE2AE /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		F1B37A8BED85071ABBDAB29F /* PiggerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiggerButton.swift; sourceTree = "<group>"; };
 		F22378390269B9AB97A13424 /* CreateCategorySheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateCategorySheetView.swift; sourceTree = "<group>"; };
 		F665FD8CA7D26CA29A0D4CE4 /* CategoriesAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesAPIService.swift; sourceTree = "<group>"; };
 		F8E7C8EEF67E03A52AD24D70 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -198,6 +202,7 @@
 		90DF4206106176187CB2D76C /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				E278BB39F2053C73A95D6422 /* Components */,
 				0CEDB508C7F76E6886300104 /* Errors */,
 				817C026CFE3F50ABABC8499D /* Extensions */,
 				444E08FC5E86DDD326B5ACA9 /* Logging */,
@@ -284,6 +289,15 @@
 				92023FDEF2313792C3AD4AC4 /* KeychainHelper.swift */,
 			);
 			path = Security;
+			sourceTree = "<group>";
+		};
+		E278BB39F2053C73A95D6422 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F1B37A8BED85071ABBDAB29F /* PiggerButton.swift */,
+				5D7304C30FB5D252AC8CFC82 /* PiggerHelpSpotlight.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 		F004CCD694368AA0BE957B0A /* PiggerApp */ = {
@@ -430,6 +444,8 @@
 				D5AA6CE887EFA2BAB43C5CBC /* NewExpenseView.swift in Sources */,
 				529E17AC8CD14434689A43B0 /* NewExpenseViewModel.swift in Sources */,
 				54ED1E87D6A3AC1697D06FC1 /* PiggerApp.swift in Sources */,
+				8ECE403CAB10278E53E66C8E /* PiggerButton.swift in Sources */,
+				FB1CBF9CA614AA2AC8F9E0BD /* PiggerHelpSpotlight.swift in Sources */,
 				EC90F2331621462DD9642F6B /* ProfileView.swift in Sources */,
 				5108E01C1AA29C54501B2C7C /* SecurityError.swift in Sources */,
 				5690C22E603BF31993451C7A /* TransactionDetailSheetView.swift in Sources */,
