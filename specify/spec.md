@@ -2,7 +2,7 @@
 
 - **Projeto:** `products/pigger` (Produto B2C — Finanças Pessoais, Orçamentos e Economia Inteligente)
 - **Status:** `Active`
-- **Atualizado em:** `2026-12-23`
+- **Atualizado em:** `2026-12-31`
 - **Spec Skill:** `novactrum-spec-workflow`
 
 ---
@@ -38,7 +38,7 @@ Pessoas físicas precisam registrar receitas, despesas, contas, orçamentos e me
 - **Exclusão em cascata:** respeitar `delete_cascade_mode` configurado para não apagar dados indevidamente.
 
 ## 7. Segurança, Privacidade (LGPD) & Restrições
-- Zero segredos ou tokens reais no repositório público.
+- Zero segredos ou tokens reais no repositório público. O Compose exige `POSTGRES_PASSWORD`, `REDIS_PASSWORD` e `JWT_SECRET` (`:?required`), sem senha default.
 - Auditoria de autoria (`created_by_user_id`, `updated_by_user_id`) em registros críticos.
 - Dados financeiros tratados com rigor de privacidade e integridade.
 
